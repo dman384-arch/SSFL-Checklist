@@ -1,0 +1,2232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SSFL Checklist">
+<meta name="theme-color" content="#1F3864">
+<title>SSFL Outfall Inspection Checklist</title>
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%231F3864'/%3E%3Ctext x='90' y='115' font-family='Arial' font-weight='bold' font-size='80' text-anchor='middle' fill='white'%3E%E2%9C%93%3C/text%3E%3Ctext x='90' y='158' font-family='Arial' font-weight='bold' font-size='22' text-anchor='middle' fill='rgba(255,255,255,0.8)'%3ESSFL%3C/text%3E%3C/svg%3E">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #f0f2f0; font-family: Arial, Helvetica, sans-serif; font-size: 14px; padding-bottom: 40px; }
+.page-header { background: #1f3864; padding: 16px 18px; padding-top: max(16px, env(safe-area-inset-top)); }
+.page-title { font-size: 16px; font-weight: 700; color: #fff; letter-spacing: 0.03em; text-transform: uppercase; }
+.page-subtitle { font-size: 10px; color: rgba(255,255,255,0.65); letter-spacing: 0.05em; text-transform: uppercase; margin-top: 3px; }
+.tab-bar { display: flex; background: #f0f2f0; border-bottom: 2px solid #c8d0c8; position: sticky; top: 0; z-index: 100; }
+.tab-btn { flex: 1; padding: 12px 8px; background: none; border: none; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5a6e5a; cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -2px; }
+.tab-btn.active { color: #1f3864; border-bottom-color: #1f3864; background: #fff; }
+.tab-content { display: none; padding: 16px 12px; max-width: 920px; margin: 0 auto; }
+.tab-content.active { display: block; }
+.meta-box { background: #fff; border: 1px solid #8fa08f; border-left: 3px solid #1f3864; border-radius: 4px; padding: 12px 14px; margin-bottom: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; }
+.field-label { font-size: 10px; font-weight: 700; color: #1f3864; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 3px; }
+.field-input { width: 100%; padding: 7px 8px; font-size: 14px; border: 1px solid #c8d0c8; border-radius: 3px; background: #f8faf8; color: #1a2a1a; }
+.field-input:focus { outline: none; border-color: #1f3864; box-shadow: 0 0 0 2px rgba(31,56,100,0.12); }
+.email-box { background: #fff; border: 1px solid #8fa08f; border-left: 3px solid #1f3864; border-radius: 4px; padding: 12px 14px; margin-bottom: 16px; }
+.btn-print { width: 100%; padding: 14px; background: #1f3864; color: #fff; border: none; border-radius: 4px; font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; margin-bottom: 10px; }
+.btn-print:active { opacity: 0.8; }
+.btn-clear { width: 100%; padding: 12px; background: #dde4dd; color: #1a2a1a; border: none; border-radius: 4px; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; }
+.status-msg { margin-top: 12px; padding: 10px 12px; border-radius: 4px; font-size: 13px; display: none; }
+@media print {
+  .tab-bar, .btn-print, .btn-email, .btn-clear, .status-msg, .email-box { display: none !important; }
+  .tab-content { display: block !important; padding: 8px; max-width: 100% !important; }
+  body { background: #fff !important; padding: 0 !important; }
+  .page-header { background: #1f3864 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 10px 14px; }
+  .page-title { color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page-subtitle { color: rgba(255,255,255,0.7) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <div class="page-title">SSFL Outfall Inspection Checklist</div>
+  <div class="page-subtitle">Santa Susana Field Laboratory — Stormwater OMM Program</div>
+</div>
+
+<div class="tab-bar">
+  <button class="tab-btn active" onclick="showTab('checklist', this)">Outfall Checklist</button>
+  <button class="tab-btn" onclick="showTab('corrective', this)">Corrective Actions</button>
+</div>
+
+<!-- CHECKLIST TAB -->
+<div class="tab-content active" id="checklist">
+
+  <div class="meta-box">
+    <div>
+      <div class="field-label">Inspector</div>
+      <input class="field-input" type="text" id="inspector" placeholder="Name">
+    </div>
+    <div>
+      <div class="field-label">Date(s) of Inspection</div>
+      <input class="field-input" type="text" id="dates" placeholder="MM/DD/YYYY">
+    </div>
+    <div>
+      <div class="field-label">Month Ending</div>
+      <input class="field-input" type="text" id="month-ending" placeholder="MM/DD/YYYY">
+    </div>
+    <div>
+      <div class="field-label">Inspection Type</div>
+      <select class="field-input" id="insp-type">
+        <option value="">— Select —</option>
+        <option>Weekly</option>
+        <option>Monthly</option>
+        <option>Pre-Rain</option>
+        <option>Post-Rain</option>
+        <option>Other</option>
+      </select>
+    </div>
+  </div>
+
+  
+    <div style="margin-bottom:18px;border:1px solid #8fa08f;border-radius:4px;overflow:hidden;">
+      <div style="background:#1f3864;color:#fff;padding:9px 14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+        <span style="font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;">Outfall 001</span>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="font-size:11px;color:rgba(255,255,255,0.75);font-weight:600;text-transform:uppercase;">Date:</span>
+          <input type="text" placeholder="MM/DD/YYYY" style="background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);border-radius:3px;padding:4px 8px;font-size:12px;color:#fff;width:120px;">
+        </div>
+      </div>
+      <table style="width:100%;border-collapse:collapse;">
+        <thead>
+          <tr style="background:#2e5e8e;">
+            <th style="padding:6px 10px;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#fff;text-align:left;">Inspection Item</th>
+            <th style="padding:6px;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#fff;text-align:center;width:60px;">YES</th>
+            <th style="padding:6px;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#fff;text-align:center;width:60px;">NO</th>
+            <th style="padding:6px;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#fff;text-align:center;width:72px;">Done</th>
+          </tr>
+        </thead>
+        <tbody>
+        <tr style="background:#ffffff;">
+          <td style="padding:8px 10px;font-size:13px;border-bottom:1px solid #dce4dc;">Is Outfall clear of unwanted vegetation/debris</td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#e2efda;">
+              <option value="">—</option>
+              <option>YES</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#fce4d6;">
+              <option value="">—</option>
+              <option>NO</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:72px;">
+            <select style="width:66px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#ffffff;">
+              <option value="">—</option>
+              <option>✓</option>
+              <option>N/A</option>
+            </select>
+          </td>
+        </tr>
+        <tr style="background:#eaf0f8;">
+          <td style="padding:8px 10px;font-size:13px;border-bottom:1px solid #dce4dc;">Is Sample Box & Flume clean of sediment and other debris</td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#e2efda;">
+              <option value="">—</option>
+              <option>YES</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#fce4d6;">
+              <option value="">—</option>
+              <option>NO</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:72px;">
+            <select style="width:66px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#eaf0f8;">
+              <option value="">—</option>
+              <option>✓</option>
+              <option>N/A</option>
+            </select>
+          </td>
+        </tr>
+        <tr style="background:#ffffff;">
+          <td style="padding:8px 10px;font-size:13px;border-bottom:1px solid #dce4dc;">Are any BMPs in need of maintenance or repair</td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#e2efda;">
+              <option value="">—</option>
+              <option>YES</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#fce4d6;">
+              <option value="">—</option>
+              <option>NO</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:72px;">
+            <select style="width:66px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#ffffff;">
+              <option value="">—</option>
+              <option>✓</option>
+              <option>N/A</option>
+            </select>
+          </td>
+        </tr>
+        <tr style="background:#eaf0f8;">
+          <td style="padding:8px 10px;font-size:13px;border-bottom:1px solid #dce4dc;">Is staircase clear of vegetation and accessible</td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#e2efda;">
+              <option value="">—</option>
+              <option>YES</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#fce4d6;">
+              <option value="">—</option>
+              <option>NO</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:72px;">
+            <select style="width:66px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#eaf0f8;">
+              <option value="">—</option>
+              <option>✓</option>
+              <option>N/A</option>
+            </select>
+          </td>
+        </tr>
+        <tr style="background:#ffffff;">
+          <td style="padding:8px 10px;font-size:13px;border-bottom:1px solid #dce4dc;">Are there any new concerns associated with this Outfall?</td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#e2efda;">
+              <option value="">—</option>
+              <option>YES</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#fce4d6;">
+              <option value="">—</option>
+              <option>NO</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:72px;">
+            <select style="width:66px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#ffffff;">
+              <option value="">—</option>
+              <option>✓</option>
+              <option>N/A</option>
+            </select>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+      <div style="background:#eaf0f8;padding:8px 14px;display:flex;align-items:center;gap:10px;border-top:1px solid #c8d0c8;">
+        <span style="font-size:11px;font-weight:700;color:#1f3864;text-transform:uppercase;letter-spacing:0.04em;white-space:nowrap;">Totalizer Reading:</span>
+        <input type="text" placeholder="—" style="flex:1;max-width:200px;padding:5px 8px;font-size:13px;border:1px solid #c8d0c8;border-radius:3px;background:#fff;">
+      </div>
+      <div style="padding:8px 14px 12px;background:#fff;border-top:1px solid #c8d0c8;">
+        <div style="font-size:11px;font-weight:700;color:#1f3864;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:4px;">Notes:</div>
+        <textarea placeholder="Observations, corrective actions noted…" style="width:100%;min-height:44px;padding:6px 8px;font-size:12px;border:1px solid #c8d0c8;border-radius:3px;background:#f8faf8;resize:vertical;box-sizing:border-box;"></textarea>
+      </div>
+    </div>
+    <div style="margin-bottom:18px;border:1px solid #8fa08f;border-radius:4px;overflow:hidden;">
+      <div style="background:#1f3864;color:#fff;padding:9px 14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+        <span style="font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;">Outfall 002</span>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="font-size:11px;color:rgba(255,255,255,0.75);font-weight:600;text-transform:uppercase;">Date:</span>
+          <input type="text" placeholder="MM/DD/YYYY" style="background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);border-radius:3px;padding:4px 8px;font-size:12px;color:#fff;width:120px;">
+        </div>
+      </div>
+      <table style="width:100%;border-collapse:collapse;">
+        <thead>
+          <tr style="background:#2e5e8e;">
+            <th style="padding:6px 10px;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#fff;text-align:left;">Inspection Item</th>
+            <th style="padding:6px;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#fff;text-align:center;width:60px;">YES</th>
+            <th style="padding:6px;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#fff;text-align:center;width:60px;">NO</th>
+            <th style="padding:6px;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#fff;text-align:center;width:72px;">Done</th>
+          </tr>
+        </thead>
+        <tbody>
+        <tr style="background:#ffffff;">
+          <td style="padding:8px 10px;font-size:13px;border-bottom:1px solid #dce4dc;">Is Outfall clear of unwanted vegetation/debris</td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#e2efda;">
+              <option value="">—</option>
+              <option>YES</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#fce4d6;">
+              <option value="">—</option>
+              <option>NO</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:72px;">
+            <select style="width:66px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#ffffff;">
+              <option value="">—</option>
+              <option>✓</option>
+              <option>N/A</option>
+            </select>
+          </td>
+        </tr>
+        <tr style="background:#eaf0f8;">
+          <td style="padding:8px 10px;font-size:13px;border-bottom:1px solid #dce4dc;">Is Sample Box & Flume clean of sediment and other debris</td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#e2efda;">
+              <option value="">—</option>
+              <option>YES</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#fce4d6;">
+              <option value="">—</option>
+              <option>NO</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:72px;">
+            <select style="width:66px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#eaf0f8;">
+              <option value="">—</option>
+              <option>✓</option>
+              <option>N/A</option>
+            </select>
+          </td>
+        </tr>
+        <tr style="background:#ffffff;">
+          <td style="padding:8px 10px;font-size:13px;border-bottom:1px solid #dce4dc;">Are any BMPs in need of maintenance or repair</td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#e2efda;">
+              <option value="">—</option>
+              <option>YES</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#fce4d6;">
+              <option value="">—</option>
+              <option>NO</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:72px;">
+            <select style="width:66px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#ffffff;">
+              <option value="">—</option>
+              <option>✓</option>
+              <option>N/A</option>
+            </select>
+          </td>
+        </tr>
+        <tr style="background:#eaf0f8;">
+          <td style="padding:8px 10px;font-size:13px;border-bottom:1px solid #dce4dc;">Is staircase clear of vegetation and accessible</td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#e2efda;">
+              <option value="">—</option>
+              <option>YES</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#fce4d6;">
+              <option value="">—</option>
+              <option>NO</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:72px;">
+            <select style="width:66px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#eaf0f8;">
+              <option value="">—</option>
+              <option>✓</option>
+              <option>N/A</option>
+            </select>
+          </td>
+        </tr>
+        <tr style="background:#ffffff;">
+          <td style="padding:8px 10px;font-size:13px;border-bottom:1px solid #dce4dc;">Are there any new concerns associated with this Outfall?</td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#e2efda;">
+              <option value="">—</option>
+              <option>YES</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#fce4d6;">
+              <option value="">—</option>
+              <option>NO</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:72px;">
+            <select style="width:66px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#ffffff;">
+              <option value="">—</option>
+              <option>✓</option>
+              <option>N/A</option>
+            </select>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+      <div style="background:#eaf0f8;padding:8px 14px;display:flex;align-items:center;gap:10px;border-top:1px solid #c8d0c8;">
+        <span style="font-size:11px;font-weight:700;color:#1f3864;text-transform:uppercase;letter-spacing:0.04em;white-space:nowrap;">Totalizer Reading:</span>
+        <input type="text" placeholder="—" style="flex:1;max-width:200px;padding:5px 8px;font-size:13px;border:1px solid #c8d0c8;border-radius:3px;background:#fff;">
+      </div>
+      <div style="padding:8px 14px 12px;background:#fff;border-top:1px solid #c8d0c8;">
+        <div style="font-size:11px;font-weight:700;color:#1f3864;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:4px;">Notes:</div>
+        <textarea placeholder="Observations, corrective actions noted…" style="width:100%;min-height:44px;padding:6px 8px;font-size:12px;border:1px solid #c8d0c8;border-radius:3px;background:#f8faf8;resize:vertical;box-sizing:border-box;"></textarea>
+      </div>
+    </div>
+    <div style="margin-bottom:18px;border:1px solid #8fa08f;border-radius:4px;overflow:hidden;">
+      <div style="background:#1f3864;color:#fff;padding:9px 14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+        <span style="font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;">Outfall 003</span>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="font-size:11px;color:rgba(255,255,255,0.75);font-weight:600;text-transform:uppercase;">Date:</span>
+          <input type="text" placeholder="MM/DD/YYYY" style="background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);border-radius:3px;padding:4px 8px;font-size:12px;color:#fff;width:120px;">
+        </div>
+      </div>
+      <table style="width:100%;border-collapse:collapse;">
+        <thead>
+          <tr style="background:#2e5e8e;">
+            <th style="padding:6px 10px;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#fff;text-align:left;">Inspection Item</th>
+            <th style="padding:6px;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#fff;text-align:center;width:60px;">YES</th>
+            <th style="padding:6px;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#fff;text-align:center;width:60px;">NO</th>
+            <th style="padding:6px;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#fff;text-align:center;width:72px;">Done</th>
+          </tr>
+        </thead>
+        <tbody>
+        <tr style="background:#ffffff;">
+          <td style="padding:8px 10px;font-size:13px;border-bottom:1px solid #dce4dc;">Is Outfall clear of unwanted vegetation/debris (wire mesh)</td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#e2efda;">
+              <option value="">—</option>
+              <option>YES</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#fce4d6;">
+              <option value="">—</option>
+              <option>NO</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:72px;">
+            <select style="width:66px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#ffffff;">
+              <option value="">—</option>
+              <option>✓</option>
+              <option>N/A</option>
+            </select>
+          </td>
+        </tr>
+        <tr style="background:#eaf0f8;">
+          <td style="padding:8px 10px;font-size:13px;border-bottom:1px solid #dce4dc;">Is Sample Box & Flume clean of sediment and other debris</td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#e2efda;">
+              <option value="">—</option>
+              <option>YES</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#fce4d6;">
+              <option value="">—</option>
+              <option>NO</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:72px;">
+            <select style="width:66px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#eaf0f8;">
+              <option value="">—</option>
+              <option>✓</option>
+              <option>N/A</option>
+            </select>
+          </td>
+        </tr>
+        <tr style="background:#ffffff;">
+          <td style="padding:8px 10px;font-size:13px;border-bottom:1px solid #dce4dc;">Are any BMPs in need of maintenance or repair</td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#e2efda;">
+              <option value="">—</option>
+              <option>YES</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#fce4d6;">
+              <option value="">—</option>
+              <option>NO</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:72px;">
+            <select style="width:66px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#ffffff;">
+              <option value="">—</option>
+              <option>✓</option>
+              <option>N/A</option>
+            </select>
+          </td>
+        </tr>
+        <tr style="background:#eaf0f8;">
+          <td style="padding:8px 10px;font-size:13px;border-bottom:1px solid #dce4dc;">Does structural BMP have any vegetation growing in it</td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#e2efda;">
+              <option value="">—</option>
+              <option>YES</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#fce4d6;">
+              <option value="">—</option>
+              <option>NO</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:72px;">
+            <select style="width:66px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#eaf0f8;">
+              <option value="">—</option>
+              <option>✓</option>
+              <option>N/A</option>
+            </select>
+          </td>
+        </tr>
+        <tr style="background:#ffffff;">
+          <td style="padding:8px 10px;font-size:13px;border-bottom:1px solid #dce4dc;">Is the area surrounding the ISCO samplers free of vegetation</td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#e2efda;">
+              <option value="">—</option>
+              <option>YES</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#fce4d6;">
+              <option value="">—</option>
+              <option>NO</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:72px;">
+            <select style="width:66px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#ffffff;">
+              <option value="">—</option>
+              <option>✓</option>
+              <option>N/A</option>
+            </select>
+          </td>
+        </tr>
+        <tr style="background:#eaf0f8;">
+          <td style="padding:8px 10px;font-size:13px;border-bottom:1px solid #dce4dc;">Are there any new concerns associated with this Outfall?</td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#e2efda;">
+              <option value="">—</option>
+              <option>YES</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#fce4d6;">
+              <option value="">—</option>
+              <option>NO</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:72px;">
+            <select style="width:66px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#eaf0f8;">
+              <option value="">—</option>
+              <option>✓</option>
+              <option>N/A</option>
+            </select>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+      <div style="background:#eaf0f8;padding:8px 14px;display:flex;align-items:center;gap:10px;border-top:1px solid #c8d0c8;">
+        <span style="font-size:11px;font-weight:700;color:#1f3864;text-transform:uppercase;letter-spacing:0.04em;white-space:nowrap;">Totalizer Reading:</span>
+        <input type="text" placeholder="—" style="flex:1;max-width:200px;padding:5px 8px;font-size:13px;border:1px solid #c8d0c8;border-radius:3px;background:#fff;">
+      </div>
+      <div style="padding:8px 14px 12px;background:#fff;border-top:1px solid #c8d0c8;">
+        <div style="font-size:11px;font-weight:700;color:#1f3864;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:4px;">Notes:</div>
+        <textarea placeholder="Observations, corrective actions noted…" style="width:100%;min-height:44px;padding:6px 8px;font-size:12px;border:1px solid #c8d0c8;border-radius:3px;background:#f8faf8;resize:vertical;box-sizing:border-box;"></textarea>
+      </div>
+    </div>
+    <div style="margin-bottom:18px;border:1px solid #8fa08f;border-radius:4px;overflow:hidden;">
+      <div style="background:#1f3864;color:#fff;padding:9px 14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+        <span style="font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;">Outfall 004</span>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="font-size:11px;color:rgba(255,255,255,0.75);font-weight:600;text-transform:uppercase;">Date:</span>
+          <input type="text" placeholder="MM/DD/YYYY" style="background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);border-radius:3px;padding:4px 8px;font-size:12px;color:#fff;width:120px;">
+        </div>
+      </div>
+      <table style="width:100%;border-collapse:collapse;">
+        <thead>
+          <tr style="background:#2e5e8e;">
+            <th style="padding:6px 10px;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#fff;text-align:left;">Inspection Item</th>
+            <th style="padding:6px;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#fff;text-align:center;width:60px;">YES</th>
+            <th style="padding:6px;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#fff;text-align:center;width:60px;">NO</th>
+            <th style="padding:6px;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#fff;text-align:center;width:72px;">Done</th>
+          </tr>
+        </thead>
+        <tbody>
+        <tr style="background:#ffffff;">
+          <td style="padding:8px 10px;font-size:13px;border-bottom:1px solid #dce4dc;">Is Outfall clear of unwanted vegetation/debris</td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#e2efda;">
+              <option value="">—</option>
+              <option>YES</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#fce4d6;">
+              <option value="">—</option>
+              <option>NO</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:72px;">
+            <select style="width:66px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#ffffff;">
+              <option value="">—</option>
+              <option>✓</option>
+              <option>N/A</option>
+            </select>
+          </td>
+        </tr>
+        <tr style="background:#eaf0f8;">
+          <td style="padding:8px 10px;font-size:13px;border-bottom:1px solid #dce4dc;">Is Sample Box & Flume clean of sediment and other debris</td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#e2efda;">
+              <option value="">—</option>
+              <option>YES</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#fce4d6;">
+              <option value="">—</option>
+              <option>NO</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:72px;">
+            <select style="width:66px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#eaf0f8;">
+              <option value="">—</option>
+              <option>✓</option>
+              <option>N/A</option>
+            </select>
+          </td>
+        </tr>
+        <tr style="background:#ffffff;">
+          <td style="padding:8px 10px;font-size:13px;border-bottom:1px solid #dce4dc;">Are any BMPs in need of maintenance or repair</td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#e2efda;">
+              <option value="">—</option>
+              <option>YES</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#fce4d6;">
+              <option value="">—</option>
+              <option>NO</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:72px;">
+            <select style="width:66px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#ffffff;">
+              <option value="">—</option>
+              <option>✓</option>
+              <option>N/A</option>
+            </select>
+          </td>
+        </tr>
+        <tr style="background:#eaf0f8;">
+          <td style="padding:8px 10px;font-size:13px;border-bottom:1px solid #dce4dc;">Is staircase clear of vegetation and accessible</td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#e2efda;">
+              <option value="">—</option>
+              <option>YES</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#fce4d6;">
+              <option value="">—</option>
+              <option>NO</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:72px;">
+            <select style="width:66px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#eaf0f8;">
+              <option value="">—</option>
+              <option>✓</option>
+              <option>N/A</option>
+            </select>
+          </td>
+        </tr>
+        <tr style="background:#ffffff;">
+          <td style="padding:8px 10px;font-size:13px;border-bottom:1px solid #dce4dc;">Is the area surrounding the ISCO samplers free of vegetation</td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#e2efda;">
+              <option value="">—</option>
+              <option>YES</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#fce4d6;">
+              <option value="">—</option>
+              <option>NO</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:72px;">
+            <select style="width:66px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#ffffff;">
+              <option value="">—</option>
+              <option>✓</option>
+              <option>N/A</option>
+            </select>
+          </td>
+        </tr>
+        <tr style="background:#eaf0f8;">
+          <td style="padding:8px 10px;font-size:13px;border-bottom:1px solid #dce4dc;">Are there any new concerns associated with this Outfall?</td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#e2efda;">
+              <option value="">—</option>
+              <option>YES</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#fce4d6;">
+              <option value="">—</option>
+              <option>NO</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:72px;">
+            <select style="width:66px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#eaf0f8;">
+              <option value="">—</option>
+              <option>✓</option>
+              <option>N/A</option>
+            </select>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+      <div style="background:#eaf0f8;padding:8px 14px;display:flex;align-items:center;gap:10px;border-top:1px solid #c8d0c8;">
+        <span style="font-size:11px;font-weight:700;color:#1f3864;text-transform:uppercase;letter-spacing:0.04em;white-space:nowrap;">Totalizer Reading:</span>
+        <input type="text" placeholder="—" style="flex:1;max-width:200px;padding:5px 8px;font-size:13px;border:1px solid #c8d0c8;border-radius:3px;background:#fff;">
+      </div>
+      <div style="padding:8px 14px 12px;background:#fff;border-top:1px solid #c8d0c8;">
+        <div style="font-size:11px;font-weight:700;color:#1f3864;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:4px;">Notes:</div>
+        <textarea placeholder="Observations, corrective actions noted…" style="width:100%;min-height:44px;padding:6px 8px;font-size:12px;border:1px solid #c8d0c8;border-radius:3px;background:#f8faf8;resize:vertical;box-sizing:border-box;"></textarea>
+      </div>
+    </div>
+    <div style="margin-bottom:18px;border:1px solid #8fa08f;border-radius:4px;overflow:hidden;">
+      <div style="background:#1f3864;color:#fff;padding:9px 14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+        <span style="font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;">Outfall 005</span>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="font-size:11px;color:rgba(255,255,255,0.75);font-weight:600;text-transform:uppercase;">Date:</span>
+          <input type="text" placeholder="MM/DD/YYYY" style="background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);border-radius:3px;padding:4px 8px;font-size:12px;color:#fff;width:120px;">
+        </div>
+      </div>
+      <table style="width:100%;border-collapse:collapse;">
+        <thead>
+          <tr style="background:#2e5e8e;">
+            <th style="padding:6px 10px;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#fff;text-align:left;">Inspection Item</th>
+            <th style="padding:6px;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#fff;text-align:center;width:60px;">YES</th>
+            <th style="padding:6px;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#fff;text-align:center;width:60px;">NO</th>
+            <th style="padding:6px;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#fff;text-align:center;width:72px;">Done</th>
+          </tr>
+        </thead>
+        <tbody>
+        <tr style="background:#ffffff;">
+          <td style="padding:8px 10px;font-size:13px;border-bottom:1px solid #dce4dc;">Is Outfall clear of unwanted vegetation/debris</td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#e2efda;">
+              <option value="">—</option>
+              <option>YES</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#fce4d6;">
+              <option value="">—</option>
+              <option>NO</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:72px;">
+            <select style="width:66px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#ffffff;">
+              <option value="">—</option>
+              <option>✓</option>
+              <option>N/A</option>
+            </select>
+          </td>
+        </tr>
+        <tr style="background:#eaf0f8;">
+          <td style="padding:8px 10px;font-size:13px;border-bottom:1px solid #dce4dc;">Are any BMPs in need of maintenance or repair</td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#e2efda;">
+              <option value="">—</option>
+              <option>YES</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#fce4d6;">
+              <option value="">—</option>
+              <option>NO</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:72px;">
+            <select style="width:66px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#eaf0f8;">
+              <option value="">—</option>
+              <option>✓</option>
+              <option>N/A</option>
+            </select>
+          </td>
+        </tr>
+        <tr style="background:#ffffff;">
+          <td style="padding:8px 10px;font-size:13px;border-bottom:1px solid #dce4dc;">Area surrounding pump & treat system clean and accessible</td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#e2efda;">
+              <option value="">—</option>
+              <option>YES</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#fce4d6;">
+              <option value="">—</option>
+              <option>NO</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:72px;">
+            <select style="width:66px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#ffffff;">
+              <option value="">—</option>
+              <option>✓</option>
+              <option>N/A</option>
+            </select>
+          </td>
+        </tr>
+        <tr style="background:#eaf0f8;">
+          <td style="padding:8px 10px;font-size:13px;border-bottom:1px solid #dce4dc;">Are there any new concerns associated with this Outfall?</td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#e2efda;">
+              <option value="">—</option>
+              <option>YES</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#fce4d6;">
+              <option value="">—</option>
+              <option>NO</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:72px;">
+            <select style="width:66px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#eaf0f8;">
+              <option value="">—</option>
+              <option>✓</option>
+              <option>N/A</option>
+            </select>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+      <div style="background:#eaf0f8;padding:8px 14px;display:flex;align-items:center;gap:10px;border-top:1px solid #c8d0c8;">
+        <span style="font-size:11px;font-weight:700;color:#1f3864;text-transform:uppercase;letter-spacing:0.04em;white-space:nowrap;">Totalizer Reading:</span>
+        <input type="text" placeholder="—" style="flex:1;max-width:200px;padding:5px 8px;font-size:13px;border:1px solid #c8d0c8;border-radius:3px;background:#fff;">
+      </div>
+      <div style="padding:8px 14px 12px;background:#fff;border-top:1px solid #c8d0c8;">
+        <div style="font-size:11px;font-weight:700;color:#1f3864;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:4px;">Notes:</div>
+        <textarea placeholder="Observations, corrective actions noted…" style="width:100%;min-height:44px;padding:6px 8px;font-size:12px;border:1px solid #c8d0c8;border-radius:3px;background:#f8faf8;resize:vertical;box-sizing:border-box;"></textarea>
+      </div>
+    </div>
+    <div style="margin-bottom:18px;border:1px solid #8fa08f;border-radius:4px;overflow:hidden;">
+      <div style="background:#1f3864;color:#fff;padding:9px 14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+        <span style="font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;">Outfall 006</span>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="font-size:11px;color:rgba(255,255,255,0.75);font-weight:600;text-transform:uppercase;">Date:</span>
+          <input type="text" placeholder="MM/DD/YYYY" style="background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);border-radius:3px;padding:4px 8px;font-size:12px;color:#fff;width:120px;">
+        </div>
+      </div>
+      <table style="width:100%;border-collapse:collapse;">
+        <thead>
+          <tr style="background:#2e5e8e;">
+            <th style="padding:6px 10px;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#fff;text-align:left;">Inspection Item</th>
+            <th style="padding:6px;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#fff;text-align:center;width:60px;">YES</th>
+            <th style="padding:6px;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#fff;text-align:center;width:60px;">NO</th>
+            <th style="padding:6px;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#fff;text-align:center;width:72px;">Done</th>
+          </tr>
+        </thead>
+        <tbody>
+        <tr style="background:#ffffff;">
+          <td style="padding:8px 10px;font-size:13px;border-bottom:1px solid #dce4dc;">Is Outfall clear of unwanted vegetation/debris</td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#e2efda;">
+              <option value="">—</option>
+              <option>YES</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#fce4d6;">
+              <option value="">—</option>
+              <option>NO</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:72px;">
+            <select style="width:66px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#ffffff;">
+              <option value="">—</option>
+              <option>✓</option>
+              <option>N/A</option>
+            </select>
+          </td>
+        </tr>
+        <tr style="background:#eaf0f8;">
+          <td style="padding:8px 10px;font-size:13px;border-bottom:1px solid #dce4dc;">Is Sample Box & Flume clean of sediment and other debris</td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#e2efda;">
+              <option value="">—</option>
+              <option>YES</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#fce4d6;">
+              <option value="">—</option>
+              <option>NO</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:72px;">
+            <select style="width:66px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#eaf0f8;">
+              <option value="">—</option>
+              <option>✓</option>
+              <option>N/A</option>
+            </select>
+          </td>
+        </tr>
+        <tr style="background:#ffffff;">
+          <td style="padding:8px 10px;font-size:13px;border-bottom:1px solid #dce4dc;">Are any BMPs in need of maintenance or repair</td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#e2efda;">
+              <option value="">—</option>
+              <option>YES</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#fce4d6;">
+              <option value="">—</option>
+              <option>NO</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:72px;">
+            <select style="width:66px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#ffffff;">
+              <option value="">—</option>
+              <option>✓</option>
+              <option>N/A</option>
+            </select>
+          </td>
+        </tr>
+        <tr style="background:#eaf0f8;">
+          <td style="padding:8px 10px;font-size:13px;border-bottom:1px solid #dce4dc;">Is the area surrounding the ISCO samplers free of vegetation</td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#e2efda;">
+              <option value="">—</option>
+              <option>YES</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#fce4d6;">
+              <option value="">—</option>
+              <option>NO</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:72px;">
+            <select style="width:66px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#eaf0f8;">
+              <option value="">—</option>
+              <option>✓</option>
+              <option>N/A</option>
+            </select>
+          </td>
+        </tr>
+        <tr style="background:#ffffff;">
+          <td style="padding:8px 10px;font-size:13px;border-bottom:1px solid #dce4dc;">Are there any new concerns associated with this Outfall?</td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#e2efda;">
+              <option value="">—</option>
+              <option>YES</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#fce4d6;">
+              <option value="">—</option>
+              <option>NO</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:72px;">
+            <select style="width:66px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#ffffff;">
+              <option value="">—</option>
+              <option>✓</option>
+              <option>N/A</option>
+            </select>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+      <div style="background:#eaf0f8;padding:8px 14px;display:flex;align-items:center;gap:10px;border-top:1px solid #c8d0c8;">
+        <span style="font-size:11px;font-weight:700;color:#1f3864;text-transform:uppercase;letter-spacing:0.04em;white-space:nowrap;">Totalizer Reading:</span>
+        <input type="text" placeholder="—" style="flex:1;max-width:200px;padding:5px 8px;font-size:13px;border:1px solid #c8d0c8;border-radius:3px;background:#fff;">
+      </div>
+      <div style="padding:8px 14px 12px;background:#fff;border-top:1px solid #c8d0c8;">
+        <div style="font-size:11px;font-weight:700;color:#1f3864;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:4px;">Notes:</div>
+        <textarea placeholder="Observations, corrective actions noted…" style="width:100%;min-height:44px;padding:6px 8px;font-size:12px;border:1px solid #c8d0c8;border-radius:3px;background:#f8faf8;resize:vertical;box-sizing:border-box;"></textarea>
+      </div>
+    </div>
+    <div style="margin-bottom:18px;border:1px solid #8fa08f;border-radius:4px;overflow:hidden;">
+      <div style="background:#1f3864;color:#fff;padding:9px 14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+        <span style="font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;">Outfall 007</span>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="font-size:11px;color:rgba(255,255,255,0.75);font-weight:600;text-transform:uppercase;">Date:</span>
+          <input type="text" placeholder="MM/DD/YYYY" style="background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);border-radius:3px;padding:4px 8px;font-size:12px;color:#fff;width:120px;">
+        </div>
+      </div>
+      <table style="width:100%;border-collapse:collapse;">
+        <thead>
+          <tr style="background:#2e5e8e;">
+            <th style="padding:6px 10px;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#fff;text-align:left;">Inspection Item</th>
+            <th style="padding:6px;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#fff;text-align:center;width:60px;">YES</th>
+            <th style="padding:6px;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#fff;text-align:center;width:60px;">NO</th>
+            <th style="padding:6px;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#fff;text-align:center;width:72px;">Done</th>
+          </tr>
+        </thead>
+        <tbody>
+        <tr style="background:#ffffff;">
+          <td style="padding:8px 10px;font-size:13px;border-bottom:1px solid #dce4dc;">Is Outfall and surrounding area clear of unwanted vegetation/debris</td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#e2efda;">
+              <option value="">—</option>
+              <option>YES</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#fce4d6;">
+              <option value="">—</option>
+              <option>NO</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:72px;">
+            <select style="width:66px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#ffffff;">
+              <option value="">—</option>
+              <option>✓</option>
+              <option>N/A</option>
+            </select>
+          </td>
+        </tr>
+        <tr style="background:#eaf0f8;">
+          <td style="padding:8px 10px;font-size:13px;border-bottom:1px solid #dce4dc;">Is Sample Box clean of sediment and other debris</td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#e2efda;">
+              <option value="">—</option>
+              <option>YES</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#fce4d6;">
+              <option value="">—</option>
+              <option>NO</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:72px;">
+            <select style="width:66px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#eaf0f8;">
+              <option value="">—</option>
+              <option>✓</option>
+              <option>N/A</option>
+            </select>
+          </td>
+        </tr>
+        <tr style="background:#ffffff;">
+          <td style="padding:8px 10px;font-size:13px;border-bottom:1px solid #dce4dc;">Are any BMPs in need of maintenance or repair</td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#e2efda;">
+              <option value="">—</option>
+              <option>YES</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#fce4d6;">
+              <option value="">—</option>
+              <option>NO</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:72px;">
+            <select style="width:66px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#ffffff;">
+              <option value="">—</option>
+              <option>✓</option>
+              <option>N/A</option>
+            </select>
+          </td>
+        </tr>
+        <tr style="background:#eaf0f8;">
+          <td style="padding:8px 10px;font-size:13px;border-bottom:1px solid #dce4dc;">Area surrounding pump & treat system clean and accessible</td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#e2efda;">
+              <option value="">—</option>
+              <option>YES</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#fce4d6;">
+              <option value="">—</option>
+              <option>NO</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:72px;">
+            <select style="width:66px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#eaf0f8;">
+              <option value="">—</option>
+              <option>✓</option>
+              <option>N/A</option>
+            </select>
+          </td>
+        </tr>
+        <tr style="background:#ffffff;">
+          <td style="padding:8px 10px;font-size:13px;border-bottom:1px solid #dce4dc;">Are there any new concerns associated with this Outfall?</td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#e2efda;">
+              <option value="">—</option>
+              <option>YES</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#fce4d6;">
+              <option value="">—</option>
+              <option>NO</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:72px;">
+            <select style="width:66px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#ffffff;">
+              <option value="">—</option>
+              <option>✓</option>
+              <option>N/A</option>
+            </select>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+      <div style="background:#eaf0f8;padding:8px 14px;display:flex;align-items:center;gap:10px;border-top:1px solid #c8d0c8;">
+        <span style="font-size:11px;font-weight:700;color:#1f3864;text-transform:uppercase;letter-spacing:0.04em;white-space:nowrap;">Totalizer Reading:</span>
+        <input type="text" placeholder="—" style="flex:1;max-width:200px;padding:5px 8px;font-size:13px;border:1px solid #c8d0c8;border-radius:3px;background:#fff;">
+      </div>
+      <div style="padding:8px 14px 12px;background:#fff;border-top:1px solid #c8d0c8;">
+        <div style="font-size:11px;font-weight:700;color:#1f3864;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:4px;">Notes:</div>
+        <textarea placeholder="Observations, corrective actions noted…" style="width:100%;min-height:44px;padding:6px 8px;font-size:12px;border:1px solid #c8d0c8;border-radius:3px;background:#f8faf8;resize:vertical;box-sizing:border-box;"></textarea>
+      </div>
+    </div>
+    <div style="margin-bottom:18px;border:1px solid #8fa08f;border-radius:4px;overflow:hidden;">
+      <div style="background:#1f3864;color:#fff;padding:9px 14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+        <span style="font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;">Outfall 008</span>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="font-size:11px;color:rgba(255,255,255,0.75);font-weight:600;text-transform:uppercase;">Date:</span>
+          <input type="text" placeholder="MM/DD/YYYY" style="background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);border-radius:3px;padding:4px 8px;font-size:12px;color:#fff;width:120px;">
+        </div>
+      </div>
+      <table style="width:100%;border-collapse:collapse;">
+        <thead>
+          <tr style="background:#2e5e8e;">
+            <th style="padding:6px 10px;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#fff;text-align:left;">Inspection Item</th>
+            <th style="padding:6px;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#fff;text-align:center;width:60px;">YES</th>
+            <th style="padding:6px;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#fff;text-align:center;width:60px;">NO</th>
+            <th style="padding:6px;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#fff;text-align:center;width:72px;">Done</th>
+          </tr>
+        </thead>
+        <tbody>
+        <tr style="background:#ffffff;">
+          <td style="padding:8px 10px;font-size:13px;border-bottom:1px solid #dce4dc;">Is Outfall clear of unwanted vegetation/debris</td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#e2efda;">
+              <option value="">—</option>
+              <option>YES</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#fce4d6;">
+              <option value="">—</option>
+              <option>NO</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:72px;">
+            <select style="width:66px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#ffffff;">
+              <option value="">—</option>
+              <option>✓</option>
+              <option>N/A</option>
+            </select>
+          </td>
+        </tr>
+        <tr style="background:#eaf0f8;">
+          <td style="padding:8px 10px;font-size:13px;border-bottom:1px solid #dce4dc;">Is Sample Box & Flume clean of sediment and other debris</td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#e2efda;">
+              <option value="">—</option>
+              <option>YES</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#fce4d6;">
+              <option value="">—</option>
+              <option>NO</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:72px;">
+            <select style="width:66px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#eaf0f8;">
+              <option value="">—</option>
+              <option>✓</option>
+              <option>N/A</option>
+            </select>
+          </td>
+        </tr>
+        <tr style="background:#ffffff;">
+          <td style="padding:8px 10px;font-size:13px;border-bottom:1px solid #dce4dc;">Are any BMPs in need of maintenance or repair</td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#e2efda;">
+              <option value="">—</option>
+              <option>YES</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#fce4d6;">
+              <option value="">—</option>
+              <option>NO</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:72px;">
+            <select style="width:66px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#ffffff;">
+              <option value="">—</option>
+              <option>✓</option>
+              <option>N/A</option>
+            </select>
+          </td>
+        </tr>
+        <tr style="background:#eaf0f8;">
+          <td style="padding:8px 10px;font-size:13px;border-bottom:1px solid #dce4dc;">Is staircase clear of vegetation and accessible</td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#e2efda;">
+              <option value="">—</option>
+              <option>YES</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#fce4d6;">
+              <option value="">—</option>
+              <option>NO</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:72px;">
+            <select style="width:66px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#eaf0f8;">
+              <option value="">—</option>
+              <option>✓</option>
+              <option>N/A</option>
+            </select>
+          </td>
+        </tr>
+        <tr style="background:#ffffff;">
+          <td style="padding:8px 10px;font-size:13px;border-bottom:1px solid #dce4dc;">Are there any new concerns associated with this Outfall?</td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#e2efda;">
+              <option value="">—</option>
+              <option>YES</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#fce4d6;">
+              <option value="">—</option>
+              <option>NO</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:72px;">
+            <select style="width:66px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#ffffff;">
+              <option value="">—</option>
+              <option>✓</option>
+              <option>N/A</option>
+            </select>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+      <div style="background:#eaf0f8;padding:8px 14px;display:flex;align-items:center;gap:10px;border-top:1px solid #c8d0c8;">
+        <span style="font-size:11px;font-weight:700;color:#1f3864;text-transform:uppercase;letter-spacing:0.04em;white-space:nowrap;">Totalizer Reading:</span>
+        <input type="text" placeholder="—" style="flex:1;max-width:200px;padding:5px 8px;font-size:13px;border:1px solid #c8d0c8;border-radius:3px;background:#fff;">
+      </div>
+      <div style="padding:8px 14px 12px;background:#fff;border-top:1px solid #c8d0c8;">
+        <div style="font-size:11px;font-weight:700;color:#1f3864;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:4px;">Notes:</div>
+        <textarea placeholder="Observations, corrective actions noted…" style="width:100%;min-height:44px;padding:6px 8px;font-size:12px;border:1px solid #c8d0c8;border-radius:3px;background:#f8faf8;resize:vertical;box-sizing:border-box;"></textarea>
+      </div>
+    </div>
+    <div style="margin-bottom:18px;border:1px solid #8fa08f;border-radius:4px;overflow:hidden;">
+      <div style="background:#1f3864;color:#fff;padding:9px 14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+        <span style="font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;">Outfall 009</span>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="font-size:11px;color:rgba(255,255,255,0.75);font-weight:600;text-transform:uppercase;">Date:</span>
+          <input type="text" placeholder="MM/DD/YYYY" style="background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);border-radius:3px;padding:4px 8px;font-size:12px;color:#fff;width:120px;">
+        </div>
+      </div>
+      <table style="width:100%;border-collapse:collapse;">
+        <thead>
+          <tr style="background:#2e5e8e;">
+            <th style="padding:6px 10px;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#fff;text-align:left;">Inspection Item</th>
+            <th style="padding:6px;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#fff;text-align:center;width:60px;">YES</th>
+            <th style="padding:6px;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#fff;text-align:center;width:60px;">NO</th>
+            <th style="padding:6px;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#fff;text-align:center;width:72px;">Done</th>
+          </tr>
+        </thead>
+        <tbody>
+        <tr style="background:#ffffff;">
+          <td style="padding:8px 10px;font-size:13px;border-bottom:1px solid #dce4dc;">Is Outfall clear of unwanted vegetation/debris</td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#e2efda;">
+              <option value="">—</option>
+              <option>YES</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#fce4d6;">
+              <option value="">—</option>
+              <option>NO</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:72px;">
+            <select style="width:66px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#ffffff;">
+              <option value="">—</option>
+              <option>✓</option>
+              <option>N/A</option>
+            </select>
+          </td>
+        </tr>
+        <tr style="background:#eaf0f8;">
+          <td style="padding:8px 10px;font-size:13px;border-bottom:1px solid #dce4dc;">Is Flume clean of sediment and other debris</td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#e2efda;">
+              <option value="">—</option>
+              <option>YES</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#fce4d6;">
+              <option value="">—</option>
+              <option>NO</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:72px;">
+            <select style="width:66px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#eaf0f8;">
+              <option value="">—</option>
+              <option>✓</option>
+              <option>N/A</option>
+            </select>
+          </td>
+        </tr>
+        <tr style="background:#ffffff;">
+          <td style="padding:8px 10px;font-size:13px;border-bottom:1px solid #dce4dc;">Are there any new concerns associated with this Outfall?</td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#e2efda;">
+              <option value="">—</option>
+              <option>YES</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#fce4d6;">
+              <option value="">—</option>
+              <option>NO</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:72px;">
+            <select style="width:66px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#ffffff;">
+              <option value="">—</option>
+              <option>✓</option>
+              <option>N/A</option>
+            </select>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+      <div style="background:#eaf0f8;padding:8px 14px;display:flex;align-items:center;gap:10px;border-top:1px solid #c8d0c8;">
+        <span style="font-size:11px;font-weight:700;color:#1f3864;text-transform:uppercase;letter-spacing:0.04em;white-space:nowrap;">Totalizer Reading:</span>
+        <input type="text" placeholder="—" style="flex:1;max-width:200px;padding:5px 8px;font-size:13px;border:1px solid #c8d0c8;border-radius:3px;background:#fff;">
+      </div>
+      <div style="padding:8px 14px 12px;background:#fff;border-top:1px solid #c8d0c8;">
+        <div style="font-size:11px;font-weight:700;color:#1f3864;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:4px;">Notes:</div>
+        <textarea placeholder="Observations, corrective actions noted…" style="width:100%;min-height:44px;padding:6px 8px;font-size:12px;border:1px solid #c8d0c8;border-radius:3px;background:#f8faf8;resize:vertical;box-sizing:border-box;"></textarea>
+      </div>
+    </div>
+    <div style="margin-bottom:18px;border:1px solid #8fa08f;border-radius:4px;overflow:hidden;">
+      <div style="background:#1f3864;color:#fff;padding:9px 14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+        <span style="font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;">Outfall 010</span>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="font-size:11px;color:rgba(255,255,255,0.75);font-weight:600;text-transform:uppercase;">Date:</span>
+          <input type="text" placeholder="MM/DD/YYYY" style="background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);border-radius:3px;padding:4px 8px;font-size:12px;color:#fff;width:120px;">
+        </div>
+      </div>
+      <table style="width:100%;border-collapse:collapse;">
+        <thead>
+          <tr style="background:#2e5e8e;">
+            <th style="padding:6px 10px;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#fff;text-align:left;">Inspection Item</th>
+            <th style="padding:6px;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#fff;text-align:center;width:60px;">YES</th>
+            <th style="padding:6px;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#fff;text-align:center;width:60px;">NO</th>
+            <th style="padding:6px;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#fff;text-align:center;width:72px;">Done</th>
+          </tr>
+        </thead>
+        <tbody>
+        <tr style="background:#ffffff;">
+          <td style="padding:8px 10px;font-size:13px;border-bottom:1px solid #dce4dc;">Is Outfall clear of unwanted vegetation/debris</td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#e2efda;">
+              <option value="">—</option>
+              <option>YES</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#fce4d6;">
+              <option value="">—</option>
+              <option>NO</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:72px;">
+            <select style="width:66px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#ffffff;">
+              <option value="">—</option>
+              <option>✓</option>
+              <option>N/A</option>
+            </select>
+          </td>
+        </tr>
+        <tr style="background:#eaf0f8;">
+          <td style="padding:8px 10px;font-size:13px;border-bottom:1px solid #dce4dc;">Is Sample Box & Flume clean of sediment and other debris</td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#e2efda;">
+              <option value="">—</option>
+              <option>YES</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#fce4d6;">
+              <option value="">—</option>
+              <option>NO</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:72px;">
+            <select style="width:66px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#eaf0f8;">
+              <option value="">—</option>
+              <option>✓</option>
+              <option>N/A</option>
+            </select>
+          </td>
+        </tr>
+        <tr style="background:#ffffff;">
+          <td style="padding:8px 10px;font-size:13px;border-bottom:1px solid #dce4dc;">Are any BMPs in need of maintenance or repair</td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#e2efda;">
+              <option value="">—</option>
+              <option>YES</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#fce4d6;">
+              <option value="">—</option>
+              <option>NO</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:72px;">
+            <select style="width:66px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#ffffff;">
+              <option value="">—</option>
+              <option>✓</option>
+              <option>N/A</option>
+            </select>
+          </td>
+        </tr>
+        <tr style="background:#eaf0f8;">
+          <td style="padding:8px 10px;font-size:13px;border-bottom:1px solid #dce4dc;">Is the area surrounding the ISCO samplers free of vegetation</td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#e2efda;">
+              <option value="">—</option>
+              <option>YES</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#fce4d6;">
+              <option value="">—</option>
+              <option>NO</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:72px;">
+            <select style="width:66px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#eaf0f8;">
+              <option value="">—</option>
+              <option>✓</option>
+              <option>N/A</option>
+            </select>
+          </td>
+        </tr>
+        <tr style="background:#ffffff;">
+          <td style="padding:8px 10px;font-size:13px;border-bottom:1px solid #dce4dc;">Are there any new concerns associated with this Outfall?</td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#e2efda;">
+              <option value="">—</option>
+              <option>YES</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#fce4d6;">
+              <option value="">—</option>
+              <option>NO</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:72px;">
+            <select style="width:66px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#ffffff;">
+              <option value="">—</option>
+              <option>✓</option>
+              <option>N/A</option>
+            </select>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+      <div style="background:#eaf0f8;padding:8px 14px;display:flex;align-items:center;gap:10px;border-top:1px solid #c8d0c8;">
+        <span style="font-size:11px;font-weight:700;color:#1f3864;text-transform:uppercase;letter-spacing:0.04em;white-space:nowrap;">Totalizer Reading:</span>
+        <input type="text" placeholder="—" style="flex:1;max-width:200px;padding:5px 8px;font-size:13px;border:1px solid #c8d0c8;border-radius:3px;background:#fff;">
+      </div>
+      <div style="padding:8px 14px 12px;background:#fff;border-top:1px solid #c8d0c8;">
+        <div style="font-size:11px;font-weight:700;color:#1f3864;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:4px;">Notes:</div>
+        <textarea placeholder="Observations, corrective actions noted…" style="width:100%;min-height:44px;padding:6px 8px;font-size:12px;border:1px solid #c8d0c8;border-radius:3px;background:#f8faf8;resize:vertical;box-sizing:border-box;"></textarea>
+      </div>
+    </div>
+    <div style="margin-bottom:18px;border:1px solid #8fa08f;border-radius:4px;overflow:hidden;">
+      <div style="background:#1f3864;color:#fff;padding:9px 14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+        <span style="font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;">Outfall 011</span>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="font-size:11px;color:rgba(255,255,255,0.75);font-weight:600;text-transform:uppercase;">Date:</span>
+          <input type="text" placeholder="MM/DD/YYYY" style="background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);border-radius:3px;padding:4px 8px;font-size:12px;color:#fff;width:120px;">
+        </div>
+      </div>
+      <table style="width:100%;border-collapse:collapse;">
+        <thead>
+          <tr style="background:#2e5e8e;">
+            <th style="padding:6px 10px;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#fff;text-align:left;">Inspection Item</th>
+            <th style="padding:6px;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#fff;text-align:center;width:60px;">YES</th>
+            <th style="padding:6px;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#fff;text-align:center;width:60px;">NO</th>
+            <th style="padding:6px;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#fff;text-align:center;width:72px;">Done</th>
+          </tr>
+        </thead>
+        <tbody>
+        <tr style="background:#ffffff;">
+          <td style="padding:8px 10px;font-size:13px;border-bottom:1px solid #dce4dc;">Is Outfall clear of unwanted vegetation/debris</td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#e2efda;">
+              <option value="">—</option>
+              <option>YES</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#fce4d6;">
+              <option value="">—</option>
+              <option>NO</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:72px;">
+            <select style="width:66px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#ffffff;">
+              <option value="">—</option>
+              <option>✓</option>
+              <option>N/A</option>
+            </select>
+          </td>
+        </tr>
+        <tr style="background:#eaf0f8;">
+          <td style="padding:8px 10px;font-size:13px;border-bottom:1px solid #dce4dc;">Is Sample Box & Flume clean of sediment and other debris</td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#e2efda;">
+              <option value="">—</option>
+              <option>YES</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#fce4d6;">
+              <option value="">—</option>
+              <option>NO</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:72px;">
+            <select style="width:66px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#eaf0f8;">
+              <option value="">—</option>
+              <option>✓</option>
+              <option>N/A</option>
+            </select>
+          </td>
+        </tr>
+        <tr style="background:#ffffff;">
+          <td style="padding:8px 10px;font-size:13px;border-bottom:1px solid #dce4dc;">Are any BMPs in need of maintenance or repair</td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#e2efda;">
+              <option value="">—</option>
+              <option>YES</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#fce4d6;">
+              <option value="">—</option>
+              <option>NO</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:72px;">
+            <select style="width:66px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#ffffff;">
+              <option value="">—</option>
+              <option>✓</option>
+              <option>N/A</option>
+            </select>
+          </td>
+        </tr>
+        <tr style="background:#eaf0f8;">
+          <td style="padding:8px 10px;font-size:13px;border-bottom:1px solid #dce4dc;">Is the area surrounding the ISCO samplers free of vegetation</td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#e2efda;">
+              <option value="">—</option>
+              <option>YES</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#fce4d6;">
+              <option value="">—</option>
+              <option>NO</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:72px;">
+            <select style="width:66px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#eaf0f8;">
+              <option value="">—</option>
+              <option>✓</option>
+              <option>N/A</option>
+            </select>
+          </td>
+        </tr>
+        <tr style="background:#ffffff;">
+          <td style="padding:8px 10px;font-size:13px;border-bottom:1px solid #dce4dc;">Are there any new concerns associated with this Outfall?</td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#e2efda;">
+              <option value="">—</option>
+              <option>YES</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#fce4d6;">
+              <option value="">—</option>
+              <option>NO</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:72px;">
+            <select style="width:66px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#ffffff;">
+              <option value="">—</option>
+              <option>✓</option>
+              <option>N/A</option>
+            </select>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+      <div style="background:#eaf0f8;padding:8px 14px;display:flex;align-items:center;gap:10px;border-top:1px solid #c8d0c8;">
+        <span style="font-size:11px;font-weight:700;color:#1f3864;text-transform:uppercase;letter-spacing:0.04em;white-space:nowrap;">Totalizer Reading:</span>
+        <input type="text" placeholder="—" style="flex:1;max-width:200px;padding:5px 8px;font-size:13px;border:1px solid #c8d0c8;border-radius:3px;background:#fff;">
+      </div>
+      <div style="padding:8px 14px 12px;background:#fff;border-top:1px solid #c8d0c8;">
+        <div style="font-size:11px;font-weight:700;color:#1f3864;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:4px;">Notes:</div>
+        <textarea placeholder="Observations, corrective actions noted…" style="width:100%;min-height:44px;padding:6px 8px;font-size:12px;border:1px solid #c8d0c8;border-radius:3px;background:#f8faf8;resize:vertical;box-sizing:border-box;"></textarea>
+      </div>
+    </div>
+    <div style="margin-bottom:18px;border:1px solid #8fa08f;border-radius:4px;overflow:hidden;">
+      <div style="background:#1f3864;color:#fff;padding:9px 14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+        <span style="font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;">Outfall 012</span>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="font-size:11px;color:rgba(255,255,255,0.75);font-weight:600;text-transform:uppercase;">Date:</span>
+          <input type="text" placeholder="MM/DD/YYYY" style="background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);border-radius:3px;padding:4px 8px;font-size:12px;color:#fff;width:120px;">
+        </div>
+      </div>
+      <table style="width:100%;border-collapse:collapse;">
+        <thead>
+          <tr style="background:#2e5e8e;">
+            <th style="padding:6px 10px;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#fff;text-align:left;">Inspection Item</th>
+            <th style="padding:6px;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#fff;text-align:center;width:60px;">YES</th>
+            <th style="padding:6px;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#fff;text-align:center;width:60px;">NO</th>
+            <th style="padding:6px;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#fff;text-align:center;width:72px;">Done</th>
+          </tr>
+        </thead>
+        <tbody>
+        <tr style="background:#ffffff;">
+          <td style="padding:8px 10px;font-size:13px;border-bottom:1px solid #dce4dc;">Is Outfall clear of unwanted vegetation/debris</td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#e2efda;">
+              <option value="">—</option>
+              <option>YES</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#fce4d6;">
+              <option value="">—</option>
+              <option>NO</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:72px;">
+            <select style="width:66px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#ffffff;">
+              <option value="">—</option>
+              <option>✓</option>
+              <option>N/A</option>
+            </select>
+          </td>
+        </tr>
+        <tr style="background:#eaf0f8;">
+          <td style="padding:8px 10px;font-size:13px;border-bottom:1px solid #dce4dc;">Is Sample Box & Flume clean of sediment and other debris</td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#e2efda;">
+              <option value="">—</option>
+              <option>YES</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#fce4d6;">
+              <option value="">—</option>
+              <option>NO</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:72px;">
+            <select style="width:66px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#eaf0f8;">
+              <option value="">—</option>
+              <option>✓</option>
+              <option>N/A</option>
+            </select>
+          </td>
+        </tr>
+        <tr style="background:#ffffff;">
+          <td style="padding:8px 10px;font-size:13px;border-bottom:1px solid #dce4dc;">Are any BMPs in need of maintenance or repair</td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#e2efda;">
+              <option value="">—</option>
+              <option>YES</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#fce4d6;">
+              <option value="">—</option>
+              <option>NO</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:72px;">
+            <select style="width:66px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#ffffff;">
+              <option value="">—</option>
+              <option>✓</option>
+              <option>N/A</option>
+            </select>
+          </td>
+        </tr>
+        <tr style="background:#eaf0f8;">
+          <td style="padding:8px 10px;font-size:13px;border-bottom:1px solid #dce4dc;">Are there any new concerns associated with this Outfall?</td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#e2efda;">
+              <option value="">—</option>
+              <option>YES</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#fce4d6;">
+              <option value="">—</option>
+              <option>NO</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:72px;">
+            <select style="width:66px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#eaf0f8;">
+              <option value="">—</option>
+              <option>✓</option>
+              <option>N/A</option>
+            </select>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+      <div style="background:#eaf0f8;padding:8px 14px;display:flex;align-items:center;gap:10px;border-top:1px solid #c8d0c8;">
+        <span style="font-size:11px;font-weight:700;color:#1f3864;text-transform:uppercase;letter-spacing:0.04em;white-space:nowrap;">Totalizer Reading:</span>
+        <input type="text" placeholder="—" style="flex:1;max-width:200px;padding:5px 8px;font-size:13px;border:1px solid #c8d0c8;border-radius:3px;background:#fff;">
+      </div>
+      <div style="padding:8px 14px 12px;background:#fff;border-top:1px solid #c8d0c8;">
+        <div style="font-size:11px;font-weight:700;color:#1f3864;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:4px;">Notes:</div>
+        <textarea placeholder="Observations, corrective actions noted…" style="width:100%;min-height:44px;padding:6px 8px;font-size:12px;border:1px solid #c8d0c8;border-radius:3px;background:#f8faf8;resize:vertical;box-sizing:border-box;"></textarea>
+      </div>
+    </div>
+    <div style="margin-bottom:18px;border:1px solid #8fa08f;border-radius:4px;overflow:hidden;">
+      <div style="background:#1f3864;color:#fff;padding:9px 14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+        <span style="font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;">Outfall 013</span>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="font-size:11px;color:rgba(255,255,255,0.75);font-weight:600;text-transform:uppercase;">Date:</span>
+          <input type="text" placeholder="MM/DD/YYYY" style="background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);border-radius:3px;padding:4px 8px;font-size:12px;color:#fff;width:120px;">
+        </div>
+      </div>
+      <table style="width:100%;border-collapse:collapse;">
+        <thead>
+          <tr style="background:#2e5e8e;">
+            <th style="padding:6px 10px;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#fff;text-align:left;">Inspection Item</th>
+            <th style="padding:6px;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#fff;text-align:center;width:60px;">YES</th>
+            <th style="padding:6px;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#fff;text-align:center;width:60px;">NO</th>
+            <th style="padding:6px;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#fff;text-align:center;width:72px;">Done</th>
+          </tr>
+        </thead>
+        <tbody>
+        <tr style="background:#ffffff;">
+          <td style="padding:8px 10px;font-size:13px;border-bottom:1px solid #dce4dc;">Is Outfall clear of unwanted vegetation/debris</td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#e2efda;">
+              <option value="">—</option>
+              <option>YES</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#fce4d6;">
+              <option value="">—</option>
+              <option>NO</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:72px;">
+            <select style="width:66px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#ffffff;">
+              <option value="">—</option>
+              <option>✓</option>
+              <option>N/A</option>
+            </select>
+          </td>
+        </tr>
+        <tr style="background:#eaf0f8;">
+          <td style="padding:8px 10px;font-size:13px;border-bottom:1px solid #dce4dc;">Is Sample Box & Flume clean of sediment and other debris</td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#e2efda;">
+              <option value="">—</option>
+              <option>YES</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#fce4d6;">
+              <option value="">—</option>
+              <option>NO</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:72px;">
+            <select style="width:66px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#eaf0f8;">
+              <option value="">—</option>
+              <option>✓</option>
+              <option>N/A</option>
+            </select>
+          </td>
+        </tr>
+        <tr style="background:#ffffff;">
+          <td style="padding:8px 10px;font-size:13px;border-bottom:1px solid #dce4dc;">Are any BMPs in need of maintenance or repair</td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#e2efda;">
+              <option value="">—</option>
+              <option>YES</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#fce4d6;">
+              <option value="">—</option>
+              <option>NO</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:72px;">
+            <select style="width:66px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#ffffff;">
+              <option value="">—</option>
+              <option>✓</option>
+              <option>N/A</option>
+            </select>
+          </td>
+        </tr>
+        <tr style="background:#eaf0f8;">
+          <td style="padding:8px 10px;font-size:13px;border-bottom:1px solid #dce4dc;">Are there any new concerns associated with this Outfall?</td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#e2efda;">
+              <option value="">—</option>
+              <option>YES</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#fce4d6;">
+              <option value="">—</option>
+              <option>NO</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:72px;">
+            <select style="width:66px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#eaf0f8;">
+              <option value="">—</option>
+              <option>✓</option>
+              <option>N/A</option>
+            </select>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+      <div style="background:#eaf0f8;padding:8px 14px;display:flex;align-items:center;gap:10px;border-top:1px solid #c8d0c8;">
+        <span style="font-size:11px;font-weight:700;color:#1f3864;text-transform:uppercase;letter-spacing:0.04em;white-space:nowrap;">Totalizer Reading:</span>
+        <input type="text" placeholder="—" style="flex:1;max-width:200px;padding:5px 8px;font-size:13px;border:1px solid #c8d0c8;border-radius:3px;background:#fff;">
+      </div>
+      <div style="padding:8px 14px 12px;background:#fff;border-top:1px solid #c8d0c8;">
+        <div style="font-size:11px;font-weight:700;color:#1f3864;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:4px;">Notes:</div>
+        <textarea placeholder="Observations, corrective actions noted…" style="width:100%;min-height:44px;padding:6px 8px;font-size:12px;border:1px solid #c8d0c8;border-radius:3px;background:#f8faf8;resize:vertical;box-sizing:border-box;"></textarea>
+      </div>
+    </div>
+    <div style="margin-bottom:18px;border:1px solid #8fa08f;border-radius:4px;overflow:hidden;">
+      <div style="background:#1f3864;color:#fff;padding:9px 14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+        <span style="font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;">Outfall 014</span>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="font-size:11px;color:rgba(255,255,255,0.75);font-weight:600;text-transform:uppercase;">Date:</span>
+          <input type="text" placeholder="MM/DD/YYYY" style="background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);border-radius:3px;padding:4px 8px;font-size:12px;color:#fff;width:120px;">
+        </div>
+      </div>
+      <table style="width:100%;border-collapse:collapse;">
+        <thead>
+          <tr style="background:#2e5e8e;">
+            <th style="padding:6px 10px;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#fff;text-align:left;">Inspection Item</th>
+            <th style="padding:6px;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#fff;text-align:center;width:60px;">YES</th>
+            <th style="padding:6px;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#fff;text-align:center;width:60px;">NO</th>
+            <th style="padding:6px;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#fff;text-align:center;width:72px;">Done</th>
+          </tr>
+        </thead>
+        <tbody>
+        <tr style="background:#ffffff;">
+          <td style="padding:8px 10px;font-size:13px;border-bottom:1px solid #dce4dc;">Is Outfall and surrounding area clear of unwanted vegetation/debris</td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#e2efda;">
+              <option value="">—</option>
+              <option>YES</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#fce4d6;">
+              <option value="">—</option>
+              <option>NO</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:72px;">
+            <select style="width:66px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#ffffff;">
+              <option value="">—</option>
+              <option>✓</option>
+              <option>N/A</option>
+            </select>
+          </td>
+        </tr>
+        <tr style="background:#eaf0f8;">
+          <td style="padding:8px 10px;font-size:13px;border-bottom:1px solid #dce4dc;">Is Sample Box clean of sediment and other debris</td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#e2efda;">
+              <option value="">—</option>
+              <option>YES</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#fce4d6;">
+              <option value="">—</option>
+              <option>NO</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:72px;">
+            <select style="width:66px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#eaf0f8;">
+              <option value="">—</option>
+              <option>✓</option>
+              <option>N/A</option>
+            </select>
+          </td>
+        </tr>
+        <tr style="background:#ffffff;">
+          <td style="padding:8px 10px;font-size:13px;border-bottom:1px solid #dce4dc;">Are any BMPs in need of maintenance or repair</td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#e2efda;">
+              <option value="">—</option>
+              <option>YES</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#fce4d6;">
+              <option value="">—</option>
+              <option>NO</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:72px;">
+            <select style="width:66px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#ffffff;">
+              <option value="">—</option>
+              <option>✓</option>
+              <option>N/A</option>
+            </select>
+          </td>
+        </tr>
+        <tr style="background:#eaf0f8;">
+          <td style="padding:8px 10px;font-size:13px;border-bottom:1px solid #dce4dc;">Are there any new concerns associated with this Outfall?</td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#e2efda;">
+              <option value="">—</option>
+              <option>YES</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#fce4d6;">
+              <option value="">—</option>
+              <option>NO</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:72px;">
+            <select style="width:66px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#eaf0f8;">
+              <option value="">—</option>
+              <option>✓</option>
+              <option>N/A</option>
+            </select>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+      <div style="background:#eaf0f8;padding:8px 14px;display:flex;align-items:center;gap:10px;border-top:1px solid #c8d0c8;">
+        <span style="font-size:11px;font-weight:700;color:#1f3864;text-transform:uppercase;letter-spacing:0.04em;white-space:nowrap;">Totalizer Reading:</span>
+        <input type="text" placeholder="—" style="flex:1;max-width:200px;padding:5px 8px;font-size:13px;border:1px solid #c8d0c8;border-radius:3px;background:#fff;">
+      </div>
+      <div style="padding:8px 14px 12px;background:#fff;border-top:1px solid #c8d0c8;">
+        <div style="font-size:11px;font-weight:700;color:#1f3864;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:4px;">Notes:</div>
+        <textarea placeholder="Observations, corrective actions noted…" style="width:100%;min-height:44px;padding:6px 8px;font-size:12px;border:1px solid #c8d0c8;border-radius:3px;background:#f8faf8;resize:vertical;box-sizing:border-box;"></textarea>
+      </div>
+    </div>
+    <div style="margin-bottom:18px;border:1px solid #8fa08f;border-radius:4px;overflow:hidden;">
+      <div style="background:#1f3864;color:#fff;padding:9px 14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+        <span style="font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;">Outfall 018</span>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="font-size:11px;color:rgba(255,255,255,0.75);font-weight:600;text-transform:uppercase;">Date:</span>
+          <input type="text" placeholder="MM/DD/YYYY" style="background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);border-radius:3px;padding:4px 8px;font-size:12px;color:#fff;width:120px;">
+        </div>
+      </div>
+      <table style="width:100%;border-collapse:collapse;">
+        <thead>
+          <tr style="background:#2e5e8e;">
+            <th style="padding:6px 10px;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#fff;text-align:left;">Inspection Item</th>
+            <th style="padding:6px;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#fff;text-align:center;width:60px;">YES</th>
+            <th style="padding:6px;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#fff;text-align:center;width:60px;">NO</th>
+            <th style="padding:6px;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#fff;text-align:center;width:72px;">Done</th>
+          </tr>
+        </thead>
+        <tbody>
+        <tr style="background:#ffffff;">
+          <td style="padding:8px 10px;font-size:13px;border-bottom:1px solid #dce4dc;">Is Outfall and surrounding area clear of unwanted vegetation/debris</td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#e2efda;">
+              <option value="">—</option>
+              <option>YES</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#fce4d6;">
+              <option value="">—</option>
+              <option>NO</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:72px;">
+            <select style="width:66px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#ffffff;">
+              <option value="">—</option>
+              <option>✓</option>
+              <option>N/A</option>
+            </select>
+          </td>
+        </tr>
+        <tr style="background:#eaf0f8;">
+          <td style="padding:8px 10px;font-size:13px;border-bottom:1px solid #dce4dc;">Is Sample Box & Flume clean of sediment and other debris</td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#e2efda;">
+              <option value="">—</option>
+              <option>YES</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#fce4d6;">
+              <option value="">—</option>
+              <option>NO</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:72px;">
+            <select style="width:66px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#eaf0f8;">
+              <option value="">—</option>
+              <option>✓</option>
+              <option>N/A</option>
+            </select>
+          </td>
+        </tr>
+        <tr style="background:#ffffff;">
+          <td style="padding:8px 10px;font-size:13px;border-bottom:1px solid #dce4dc;">Are any BMPs in need of maintenance or repair</td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#e2efda;">
+              <option value="">—</option>
+              <option>YES</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#fce4d6;">
+              <option value="">—</option>
+              <option>NO</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:72px;">
+            <select style="width:66px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#ffffff;">
+              <option value="">—</option>
+              <option>✓</option>
+              <option>N/A</option>
+            </select>
+          </td>
+        </tr>
+        <tr style="background:#eaf0f8;">
+          <td style="padding:8px 10px;font-size:13px;border-bottom:1px solid #dce4dc;">Is the area surrounding the ISCO samplers free of vegetation</td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#e2efda;">
+              <option value="">—</option>
+              <option>YES</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#fce4d6;">
+              <option value="">—</option>
+              <option>NO</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:72px;">
+            <select style="width:66px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#eaf0f8;">
+              <option value="">—</option>
+              <option>✓</option>
+              <option>N/A</option>
+            </select>
+          </td>
+        </tr>
+        <tr style="background:#ffffff;">
+          <td style="padding:8px 10px;font-size:13px;border-bottom:1px solid #dce4dc;">Are there any new concerns associated with this Outfall?</td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#e2efda;">
+              <option value="">—</option>
+              <option>YES</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:60px;">
+            <select style="width:54px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#fce4d6;">
+              <option value="">—</option>
+              <option>NO</option>
+            </select>
+          </td>
+          <td style="text-align:center;border-bottom:1px solid #dce4dc;width:72px;">
+            <select style="width:66px;font-size:13px;padding:4px 2px;border:1px solid #c8d0c8;border-radius:3px;background:#ffffff;">
+              <option value="">—</option>
+              <option>✓</option>
+              <option>N/A</option>
+            </select>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+      <div style="background:#eaf0f8;padding:8px 14px;display:flex;align-items:center;gap:10px;border-top:1px solid #c8d0c8;">
+        <span style="font-size:11px;font-weight:700;color:#1f3864;text-transform:uppercase;letter-spacing:0.04em;white-space:nowrap;">Totalizer Reading:</span>
+        <input type="text" placeholder="—" style="flex:1;max-width:200px;padding:5px 8px;font-size:13px;border:1px solid #c8d0c8;border-radius:3px;background:#fff;">
+      </div>
+      <div style="padding:8px 14px 12px;background:#fff;border-top:1px solid #c8d0c8;">
+        <div style="font-size:11px;font-weight:700;color:#1f3864;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:4px;">Notes:</div>
+        <textarea placeholder="Observations, corrective actions noted…" style="width:100%;min-height:44px;padding:6px 8px;font-size:12px;border:1px solid #c8d0c8;border-radius:3px;background:#f8faf8;resize:vertical;box-sizing:border-box;"></textarea>
+      </div>
+    </div>
+
+  <button class="btn-print" onclick="printForm()">&#128424; Print / Save PDF</button>
+  <button class="btn-clear" onclick="clearForm()">&#10005; Clear Form</button>
+  <div class="status-msg" id="status-msg"></div>
+
+</div>
+
+<!-- CORRECTIVE ACTIONS TAB -->
+<div class="tab-content" id="corrective">
+  <div style="margin-bottom:12px;font-size:10px;font-weight:700;color:#1f3864;text-transform:uppercase;letter-spacing:0.06em;background:#eaf0f8;border-left:3px solid #1f3864;padding:6px 10px;">Corrective Action Log</div>
+  <div style="overflow-x:auto;">
+    <table style="width:100%;border-collapse:collapse;min-width:500px;">
+      <thead>
+        <tr style="background:#1f3864;">
+          <th style="padding:7px 6px;font-size:10px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#fff;text-align:center;width:32px;">#</th>
+          <th style="padding:7px 6px;font-size:10px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#fff;text-align:left;width:110px;">Outfall</th>
+          <th style="padding:7px 6px;font-size:10px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#fff;text-align:left;">Issue</th>
+          <th style="padding:7px 6px;font-size:10px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#fff;text-align:left;">Corrective Action</th>
+          <th style="padding:7px 6px;font-size:10px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#fff;text-align:left;width:110px;">Comp. Date</th>
+        </tr>
+      </thead>
+      <tbody>
+      <tr style="background:#eaf0f8;">
+        <td style="padding:6px;text-align:center;font-size:12px;font-weight:700;color:#1f3864;border-bottom:1px solid #dce4dc;width:32px;">1</td>
+        <td style="padding:5px 6px;border-bottom:1px solid #dce4dc;width:110px;"><select style="width:100%;font-size:12px;padding:4px;border:1px solid #c8d0c8;border-radius:3px;background:#eaf0f8;"><option value="">—</option><option>001</option><option>002</option><option>003</option><option>004</option><option>005</option><option>006</option><option>007</option><option>008</option><option>009</option><option>010</option><option>011</option><option>012</option><option>013</option><option>014</option><option>018</option></select></td>
+        <td style="padding:5px 6px;border-bottom:1px solid #dce4dc;"><input type="text" placeholder="Describe issue" style="width:100%;padding:4px 6px;font-size:12px;border:1px solid #c8d0c8;border-radius:3px;background:#fff;box-sizing:border-box;"></td>
+        <td style="padding:5px 6px;border-bottom:1px solid #dce4dc;"><input type="text" placeholder="Action taken" style="width:100%;padding:4px 6px;font-size:12px;border:1px solid #c8d0c8;border-radius:3px;background:#fff;box-sizing:border-box;"></td>
+        <td style="padding:5px 6px;border-bottom:1px solid #dce4dc;width:110px;"><input type="text" placeholder="MM/DD/YYYY" style="width:100%;padding:4px 6px;font-size:12px;border:1px solid #c8d0c8;border-radius:3px;background:#fff;box-sizing:border-box;"></td>
+      </tr>
+      <tr style="background:#ffffff;">
+        <td style="padding:6px;text-align:center;font-size:12px;font-weight:700;color:#1f3864;border-bottom:1px solid #dce4dc;width:32px;">2</td>
+        <td style="padding:5px 6px;border-bottom:1px solid #dce4dc;width:110px;"><select style="width:100%;font-size:12px;padding:4px;border:1px solid #c8d0c8;border-radius:3px;background:#ffffff;"><option value="">—</option><option>001</option><option>002</option><option>003</option><option>004</option><option>005</option><option>006</option><option>007</option><option>008</option><option>009</option><option>010</option><option>011</option><option>012</option><option>013</option><option>014</option><option>018</option></select></td>
+        <td style="padding:5px 6px;border-bottom:1px solid #dce4dc;"><input type="text" placeholder="Describe issue" style="width:100%;padding:4px 6px;font-size:12px;border:1px solid #c8d0c8;border-radius:3px;background:#fff;box-sizing:border-box;"></td>
+        <td style="padding:5px 6px;border-bottom:1px solid #dce4dc;"><input type="text" placeholder="Action taken" style="width:100%;padding:4px 6px;font-size:12px;border:1px solid #c8d0c8;border-radius:3px;background:#fff;box-sizing:border-box;"></td>
+        <td style="padding:5px 6px;border-bottom:1px solid #dce4dc;width:110px;"><input type="text" placeholder="MM/DD/YYYY" style="width:100%;padding:4px 6px;font-size:12px;border:1px solid #c8d0c8;border-radius:3px;background:#fff;box-sizing:border-box;"></td>
+      </tr>
+      <tr style="background:#eaf0f8;">
+        <td style="padding:6px;text-align:center;font-size:12px;font-weight:700;color:#1f3864;border-bottom:1px solid #dce4dc;width:32px;">3</td>
+        <td style="padding:5px 6px;border-bottom:1px solid #dce4dc;width:110px;"><select style="width:100%;font-size:12px;padding:4px;border:1px solid #c8d0c8;border-radius:3px;background:#eaf0f8;"><option value="">—</option><option>001</option><option>002</option><option>003</option><option>004</option><option>005</option><option>006</option><option>007</option><option>008</option><option>009</option><option>010</option><option>011</option><option>012</option><option>013</option><option>014</option><option>018</option></select></td>
+        <td style="padding:5px 6px;border-bottom:1px solid #dce4dc;"><input type="text" placeholder="Describe issue" style="width:100%;padding:4px 6px;font-size:12px;border:1px solid #c8d0c8;border-radius:3px;background:#fff;box-sizing:border-box;"></td>
+        <td style="padding:5px 6px;border-bottom:1px solid #dce4dc;"><input type="text" placeholder="Action taken" style="width:100%;padding:4px 6px;font-size:12px;border:1px solid #c8d0c8;border-radius:3px;background:#fff;box-sizing:border-box;"></td>
+        <td style="padding:5px 6px;border-bottom:1px solid #dce4dc;width:110px;"><input type="text" placeholder="MM/DD/YYYY" style="width:100%;padding:4px 6px;font-size:12px;border:1px solid #c8d0c8;border-radius:3px;background:#fff;box-sizing:border-box;"></td>
+      </tr>
+      <tr style="background:#ffffff;">
+        <td style="padding:6px;text-align:center;font-size:12px;font-weight:700;color:#1f3864;border-bottom:1px solid #dce4dc;width:32px;">4</td>
+        <td style="padding:5px 6px;border-bottom:1px solid #dce4dc;width:110px;"><select style="width:100%;font-size:12px;padding:4px;border:1px solid #c8d0c8;border-radius:3px;background:#ffffff;"><option value="">—</option><option>001</option><option>002</option><option>003</option><option>004</option><option>005</option><option>006</option><option>007</option><option>008</option><option>009</option><option>010</option><option>011</option><option>012</option><option>013</option><option>014</option><option>018</option></select></td>
+        <td style="padding:5px 6px;border-bottom:1px solid #dce4dc;"><input type="text" placeholder="Describe issue" style="width:100%;padding:4px 6px;font-size:12px;border:1px solid #c8d0c8;border-radius:3px;background:#fff;box-sizing:border-box;"></td>
+        <td style="padding:5px 6px;border-bottom:1px solid #dce4dc;"><input type="text" placeholder="Action taken" style="width:100%;padding:4px 6px;font-size:12px;border:1px solid #c8d0c8;border-radius:3px;background:#fff;box-sizing:border-box;"></td>
+        <td style="padding:5px 6px;border-bottom:1px solid #dce4dc;width:110px;"><input type="text" placeholder="MM/DD/YYYY" style="width:100%;padding:4px 6px;font-size:12px;border:1px solid #c8d0c8;border-radius:3px;background:#fff;box-sizing:border-box;"></td>
+      </tr>
+      <tr style="background:#eaf0f8;">
+        <td style="padding:6px;text-align:center;font-size:12px;font-weight:700;color:#1f3864;border-bottom:1px solid #dce4dc;width:32px;">5</td>
+        <td style="padding:5px 6px;border-bottom:1px solid #dce4dc;width:110px;"><select style="width:100%;font-size:12px;padding:4px;border:1px solid #c8d0c8;border-radius:3px;background:#eaf0f8;"><option value="">—</option><option>001</option><option>002</option><option>003</option><option>004</option><option>005</option><option>006</option><option>007</option><option>008</option><option>009</option><option>010</option><option>011</option><option>012</option><option>013</option><option>014</option><option>018</option></select></td>
+        <td style="padding:5px 6px;border-bottom:1px solid #dce4dc;"><input type="text" placeholder="Describe issue" style="width:100%;padding:4px 6px;font-size:12px;border:1px solid #c8d0c8;border-radius:3px;background:#fff;box-sizing:border-box;"></td>
+        <td style="padding:5px 6px;border-bottom:1px solid #dce4dc;"><input type="text" placeholder="Action taken" style="width:100%;padding:4px 6px;font-size:12px;border:1px solid #c8d0c8;border-radius:3px;background:#fff;box-sizing:border-box;"></td>
+        <td style="padding:5px 6px;border-bottom:1px solid #dce4dc;width:110px;"><input type="text" placeholder="MM/DD/YYYY" style="width:100%;padding:4px 6px;font-size:12px;border:1px solid #c8d0c8;border-radius:3px;background:#fff;box-sizing:border-box;"></td>
+      </tr>
+      <tr style="background:#ffffff;">
+        <td style="padding:6px;text-align:center;font-size:12px;font-weight:700;color:#1f3864;border-bottom:1px solid #dce4dc;width:32px;">6</td>
+        <td style="padding:5px 6px;border-bottom:1px solid #dce4dc;width:110px;"><select style="width:100%;font-size:12px;padding:4px;border:1px solid #c8d0c8;border-radius:3px;background:#ffffff;"><option value="">—</option><option>001</option><option>002</option><option>003</option><option>004</option><option>005</option><option>006</option><option>007</option><option>008</option><option>009</option><option>010</option><option>011</option><option>012</option><option>013</option><option>014</option><option>018</option></select></td>
+        <td style="padding:5px 6px;border-bottom:1px solid #dce4dc;"><input type="text" placeholder="Describe issue" style="width:100%;padding:4px 6px;font-size:12px;border:1px solid #c8d0c8;border-radius:3px;background:#fff;box-sizing:border-box;"></td>
+        <td style="padding:5px 6px;border-bottom:1px solid #dce4dc;"><input type="text" placeholder="Action taken" style="width:100%;padding:4px 6px;font-size:12px;border:1px solid #c8d0c8;border-radius:3px;background:#fff;box-sizing:border-box;"></td>
+        <td style="padding:5px 6px;border-bottom:1px solid #dce4dc;width:110px;"><input type="text" placeholder="MM/DD/YYYY" style="width:100%;padding:4px 6px;font-size:12px;border:1px solid #c8d0c8;border-radius:3px;background:#fff;box-sizing:border-box;"></td>
+      </tr>
+      <tr style="background:#eaf0f8;">
+        <td style="padding:6px;text-align:center;font-size:12px;font-weight:700;color:#1f3864;border-bottom:1px solid #dce4dc;width:32px;">7</td>
+        <td style="padding:5px 6px;border-bottom:1px solid #dce4dc;width:110px;"><select style="width:100%;font-size:12px;padding:4px;border:1px solid #c8d0c8;border-radius:3px;background:#eaf0f8;"><option value="">—</option><option>001</option><option>002</option><option>003</option><option>004</option><option>005</option><option>006</option><option>007</option><option>008</option><option>009</option><option>010</option><option>011</option><option>012</option><option>013</option><option>014</option><option>018</option></select></td>
+        <td style="padding:5px 6px;border-bottom:1px solid #dce4dc;"><input type="text" placeholder="Describe issue" style="width:100%;padding:4px 6px;font-size:12px;border:1px solid #c8d0c8;border-radius:3px;background:#fff;box-sizing:border-box;"></td>
+        <td style="padding:5px 6px;border-bottom:1px solid #dce4dc;"><input type="text" placeholder="Action taken" style="width:100%;padding:4px 6px;font-size:12px;border:1px solid #c8d0c8;border-radius:3px;background:#fff;box-sizing:border-box;"></td>
+        <td style="padding:5px 6px;border-bottom:1px solid #dce4dc;width:110px;"><input type="text" placeholder="MM/DD/YYYY" style="width:100%;padding:4px 6px;font-size:12px;border:1px solid #c8d0c8;border-radius:3px;background:#fff;box-sizing:border-box;"></td>
+      </tr>
+      <tr style="background:#ffffff;">
+        <td style="padding:6px;text-align:center;font-size:12px;font-weight:700;color:#1f3864;border-bottom:1px solid #dce4dc;width:32px;">8</td>
+        <td style="padding:5px 6px;border-bottom:1px solid #dce4dc;width:110px;"><select style="width:100%;font-size:12px;padding:4px;border:1px solid #c8d0c8;border-radius:3px;background:#ffffff;"><option value="">—</option><option>001</option><option>002</option><option>003</option><option>004</option><option>005</option><option>006</option><option>007</option><option>008</option><option>009</option><option>010</option><option>011</option><option>012</option><option>013</option><option>014</option><option>018</option></select></td>
+        <td style="padding:5px 6px;border-bottom:1px solid #dce4dc;"><input type="text" placeholder="Describe issue" style="width:100%;padding:4px 6px;font-size:12px;border:1px solid #c8d0c8;border-radius:3px;background:#fff;box-sizing:border-box;"></td>
+        <td style="padding:5px 6px;border-bottom:1px solid #dce4dc;"><input type="text" placeholder="Action taken" style="width:100%;padding:4px 6px;font-size:12px;border:1px solid #c8d0c8;border-radius:3px;background:#fff;box-sizing:border-box;"></td>
+        <td style="padding:5px 6px;border-bottom:1px solid #dce4dc;width:110px;"><input type="text" placeholder="MM/DD/YYYY" style="width:100%;padding:4px 6px;font-size:12px;border:1px solid #c8d0c8;border-radius:3px;background:#fff;box-sizing:border-box;"></td>
+      </tr>
+      <tr style="background:#eaf0f8;">
+        <td style="padding:6px;text-align:center;font-size:12px;font-weight:700;color:#1f3864;border-bottom:1px solid #dce4dc;width:32px;">9</td>
+        <td style="padding:5px 6px;border-bottom:1px solid #dce4dc;width:110px;"><select style="width:100%;font-size:12px;padding:4px;border:1px solid #c8d0c8;border-radius:3px;background:#eaf0f8;"><option value="">—</option><option>001</option><option>002</option><option>003</option><option>004</option><option>005</option><option>006</option><option>007</option><option>008</option><option>009</option><option>010</option><option>011</option><option>012</option><option>013</option><option>014</option><option>018</option></select></td>
+        <td style="padding:5px 6px;border-bottom:1px solid #dce4dc;"><input type="text" placeholder="Describe issue" style="width:100%;padding:4px 6px;font-size:12px;border:1px solid #c8d0c8;border-radius:3px;background:#fff;box-sizing:border-box;"></td>
+        <td style="padding:5px 6px;border-bottom:1px solid #dce4dc;"><input type="text" placeholder="Action taken" style="width:100%;padding:4px 6px;font-size:12px;border:1px solid #c8d0c8;border-radius:3px;background:#fff;box-sizing:border-box;"></td>
+        <td style="padding:5px 6px;border-bottom:1px solid #dce4dc;width:110px;"><input type="text" placeholder="MM/DD/YYYY" style="width:100%;padding:4px 6px;font-size:12px;border:1px solid #c8d0c8;border-radius:3px;background:#fff;box-sizing:border-box;"></td>
+      </tr>
+      <tr style="background:#ffffff;">
+        <td style="padding:6px;text-align:center;font-size:12px;font-weight:700;color:#1f3864;border-bottom:1px solid #dce4dc;width:32px;">10</td>
+        <td style="padding:5px 6px;border-bottom:1px solid #dce4dc;width:110px;"><select style="width:100%;font-size:12px;padding:4px;border:1px solid #c8d0c8;border-radius:3px;background:#ffffff;"><option value="">—</option><option>001</option><option>002</option><option>003</option><option>004</option><option>005</option><option>006</option><option>007</option><option>008</option><option>009</option><option>010</option><option>011</option><option>012</option><option>013</option><option>014</option><option>018</option></select></td>
+        <td style="padding:5px 6px;border-bottom:1px solid #dce4dc;"><input type="text" placeholder="Describe issue" style="width:100%;padding:4px 6px;font-size:12px;border:1px solid #c8d0c8;border-radius:3px;background:#fff;box-sizing:border-box;"></td>
+        <td style="padding:5px 6px;border-bottom:1px solid #dce4dc;"><input type="text" placeholder="Action taken" style="width:100%;padding:4px 6px;font-size:12px;border:1px solid #c8d0c8;border-radius:3px;background:#fff;box-sizing:border-box;"></td>
+        <td style="padding:5px 6px;border-bottom:1px solid #dce4dc;width:110px;"><input type="text" placeholder="MM/DD/YYYY" style="width:100%;padding:4px 6px;font-size:12px;border:1px solid #c8d0c8;border-radius:3px;background:#fff;box-sizing:border-box;"></td>
+      </tr>
+      <tr style="background:#eaf0f8;">
+        <td style="padding:6px;text-align:center;font-size:12px;font-weight:700;color:#1f3864;border-bottom:1px solid #dce4dc;width:32px;">11</td>
+        <td style="padding:5px 6px;border-bottom:1px solid #dce4dc;width:110px;"><select style="width:100%;font-size:12px;padding:4px;border:1px solid #c8d0c8;border-radius:3px;background:#eaf0f8;"><option value="">—</option><option>001</option><option>002</option><option>003</option><option>004</option><option>005</option><option>006</option><option>007</option><option>008</option><option>009</option><option>010</option><option>011</option><option>012</option><option>013</option><option>014</option><option>018</option></select></td>
+        <td style="padding:5px 6px;border-bottom:1px solid #dce4dc;"><input type="text" placeholder="Describe issue" style="width:100%;padding:4px 6px;font-size:12px;border:1px solid #c8d0c8;border-radius:3px;background:#fff;box-sizing:border-box;"></td>
+        <td style="padding:5px 6px;border-bottom:1px solid #dce4dc;"><input type="text" placeholder="Action taken" style="width:100%;padding:4px 6px;font-size:12px;border:1px solid #c8d0c8;border-radius:3px;background:#fff;box-sizing:border-box;"></td>
+        <td style="padding:5px 6px;border-bottom:1px solid #dce4dc;width:110px;"><input type="text" placeholder="MM/DD/YYYY" style="width:100%;padding:4px 6px;font-size:12px;border:1px solid #c8d0c8;border-radius:3px;background:#fff;box-sizing:border-box;"></td>
+      </tr>
+      <tr style="background:#ffffff;">
+        <td style="padding:6px;text-align:center;font-size:12px;font-weight:700;color:#1f3864;border-bottom:1px solid #dce4dc;width:32px;">12</td>
+        <td style="padding:5px 6px;border-bottom:1px solid #dce4dc;width:110px;"><select style="width:100%;font-size:12px;padding:4px;border:1px solid #c8d0c8;border-radius:3px;background:#ffffff;"><option value="">—</option><option>001</option><option>002</option><option>003</option><option>004</option><option>005</option><option>006</option><option>007</option><option>008</option><option>009</option><option>010</option><option>011</option><option>012</option><option>013</option><option>014</option><option>018</option></select></td>
+        <td style="padding:5px 6px;border-bottom:1px solid #dce4dc;"><input type="text" placeholder="Describe issue" style="width:100%;padding:4px 6px;font-size:12px;border:1px solid #c8d0c8;border-radius:3px;background:#fff;box-sizing:border-box;"></td>
+        <td style="padding:5px 6px;border-bottom:1px solid #dce4dc;"><input type="text" placeholder="Action taken" style="width:100%;padding:4px 6px;font-size:12px;border:1px solid #c8d0c8;border-radius:3px;background:#fff;box-sizing:border-box;"></td>
+        <td style="padding:5px 6px;border-bottom:1px solid #dce4dc;width:110px;"><input type="text" placeholder="MM/DD/YYYY" style="width:100%;padding:4px 6px;font-size:12px;border:1px solid #c8d0c8;border-radius:3px;background:#fff;box-sizing:border-box;"></td>
+      </tr>
+      <tr style="background:#eaf0f8;">
+        <td style="padding:6px;text-align:center;font-size:12px;font-weight:700;color:#1f3864;border-bottom:1px solid #dce4dc;width:32px;">13</td>
+        <td style="padding:5px 6px;border-bottom:1px solid #dce4dc;width:110px;"><select style="width:100%;font-size:12px;padding:4px;border:1px solid #c8d0c8;border-radius:3px;background:#eaf0f8;"><option value="">—</option><option>001</option><option>002</option><option>003</option><option>004</option><option>005</option><option>006</option><option>007</option><option>008</option><option>009</option><option>010</option><option>011</option><option>012</option><option>013</option><option>014</option><option>018</option></select></td>
+        <td style="padding:5px 6px;border-bottom:1px solid #dce4dc;"><input type="text" placeholder="Describe issue" style="width:100%;padding:4px 6px;font-size:12px;border:1px solid #c8d0c8;border-radius:3px;background:#fff;box-sizing:border-box;"></td>
+        <td style="padding:5px 6px;border-bottom:1px solid #dce4dc;"><input type="text" placeholder="Action taken" style="width:100%;padding:4px 6px;font-size:12px;border:1px solid #c8d0c8;border-radius:3px;background:#fff;box-sizing:border-box;"></td>
+        <td style="padding:5px 6px;border-bottom:1px solid #dce4dc;width:110px;"><input type="text" placeholder="MM/DD/YYYY" style="width:100%;padding:4px 6px;font-size:12px;border:1px solid #c8d0c8;border-radius:3px;background:#fff;box-sizing:border-box;"></td>
+      </tr>
+      <tr style="background:#ffffff;">
+        <td style="padding:6px;text-align:center;font-size:12px;font-weight:700;color:#1f3864;border-bottom:1px solid #dce4dc;width:32px;">14</td>
+        <td style="padding:5px 6px;border-bottom:1px solid #dce4dc;width:110px;"><select style="width:100%;font-size:12px;padding:4px;border:1px solid #c8d0c8;border-radius:3px;background:#ffffff;"><option value="">—</option><option>001</option><option>002</option><option>003</option><option>004</option><option>005</option><option>006</option><option>007</option><option>008</option><option>009</option><option>010</option><option>011</option><option>012</option><option>013</option><option>014</option><option>018</option></select></td>
+        <td style="padding:5px 6px;border-bottom:1px solid #dce4dc;"><input type="text" placeholder="Describe issue" style="width:100%;padding:4px 6px;font-size:12px;border:1px solid #c8d0c8;border-radius:3px;background:#fff;box-sizing:border-box;"></td>
+        <td style="padding:5px 6px;border-bottom:1px solid #dce4dc;"><input type="text" placeholder="Action taken" style="width:100%;padding:4px 6px;font-size:12px;border:1px solid #c8d0c8;border-radius:3px;background:#fff;box-sizing:border-box;"></td>
+        <td style="padding:5px 6px;border-bottom:1px solid #dce4dc;width:110px;"><input type="text" placeholder="MM/DD/YYYY" style="width:100%;padding:4px 6px;font-size:12px;border:1px solid #c8d0c8;border-radius:3px;background:#fff;box-sizing:border-box;"></td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+  <button class="btn-clear" style="margin-top:16px;" onclick="clearCA()">Clear</button>
+</div>
+
+<script>
+function showTab(name, btn) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById(name).classList.add('active');
+  btn.classList.add('active');
+}
+
+function clearForm() {
+  document.getElementById('checklist').querySelectorAll('input, textarea, select').forEach(el => {
+    if (el.id === 'email-to') return;
+    el.value = el.tagName === 'SELECT' ? '' : '';
+  });
+}
+
+function clearCA() {
+  document.getElementById('corrective').querySelectorAll('input, select').forEach(el => { el.value = ''; });
+}
+
+function printForm() {
+  window.print();
+}
+</script>
+</body>
+</html>
